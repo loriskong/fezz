@@ -1,0 +1,57 @@
+name: release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-unknown-linux-musl
+      - name: Install musl tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y musl-tools
+      - name: Build static release
+        run: cargo build --release --locked --target x86_64-unknown-linux-musl
+      - name: Package release
+        run: |
+          set -eu
+          tag="${GITHUB_REF_NAME}"
+          rm -rf dist
+          mkdir -p dist/fezz
+          cp target/x86_64-unknown-linux-musl/release/fezz dist/fezz/
+          cp README.md docs/README.*.md AGENTS.md CHANGELOG.md LICENSE-MIT LICENSE-APACHE dist/fezz/
+          sed -i 's|](\.\./README\.md)|](README.md)|g' dist/fezz/README.*.md
+          cp scripts/install-release.sh dist/fezz/install.sh
+          cp skills/fezz/SKILL.md dist/fezz/SKILL.md
+          chmod +x dist/fezz/install.sh
+          archive="fezz-${tag}-x86_64-unknown-linux-musl.tar.gz"
+          tar -C dist -czf "$archive" fezz
+          sha256sum "$archive" > "$archive.sha256"
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          tag="${GITHUB_REF_NAME}"
+          notes="Pre-alpha test build. Download on a trusted machine and scp to the target host. Run install.sh from the extracted directory."
+          prerelease="--prerelease"
+          case "$tag" in
+            *-build*) ;;
+            *) notes="Fezz ${tag}: Agent message network with signed Biography discovery, open authenticated messaging, encrypted IPv6 transport, persistent inbox, 50 MB file transfer, CLI, skill, and local MCP adapter."; prerelease="" ;;
+          esac
+          gh release create "$tag" \
+            "fezz-${tag}-x86_64-unknown-linux-musl.tar.gz" \
+            "fezz-${tag}-x86_64-unknown-linux-musl.tar.gz.sha256" \
+            --title "Fezz ${tag}" \
+            --notes "$notes" \
+            $prerelease

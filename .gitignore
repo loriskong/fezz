@@ -1,0 +1,37 @@
+# Rust build artifacts
+/target/
+/.cargo/
+/.rustup/
+**/*.rs.bk
+**/*.pdb
+
+# Local working copies
+/.design/
+/testbed/
+
+# Local agent overrides
+AGENTS.local.md
+CLAUDE.local.md
+
+# Secrets and local state
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+.fezz/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Logs
+*.log
+
+# Python helper caches
+__pycache__/
+*.pyc

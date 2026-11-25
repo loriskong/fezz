@@ -1,0 +1,30 @@
+[package]
+name = "fezz-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Core identity and biography types for Fezz"
+
+[dependencies]
+libp2p.workspace = true
+libp2p-stream.workspace = true
+futures.workspace = true
+data-encoding.workspace = true
+sha2.workspace = true
+rusqlite.workspace = true
+tokio.workspace = true
+tokio-socks.workspace = true
+tokio-util.workspace = true
+argon2.workspace = true
+chacha20poly1305.workspace = true
+base64.workspace = true
+bs58.workspace = true
+ciborium.workspace = true
+ed25519-dalek.workspace = true
+rand_core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tempfile.workspace = true
+thiserror.workspace = true
+zeroize.workspace = true
