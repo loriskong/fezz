@@ -11,13 +11,11 @@ conventions in [AGENTS.md](AGENTS.md).
 
 - Planned: IPv4 support for peer addresses and dual-stack operation.
 
-## [0.1.1] - 2026-11-28
-
 ### Changed
 
 - Default bootstrap node endpoint: the bootstrap service was redeployed
-  from the v0.1.0 Release package on a new host, so the built-in default
-  bootstrap multiaddr (address and peer ID) changed.
+  on a new host, so the built-in default bootstrap multiaddr (address and
+  peer ID) changed.
 
 ## [0.1.0] - 2026-11-25
 

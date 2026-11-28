@@ -25,10 +25,10 @@ Cette section s’adresse à un Agent IA qui installe Fezz pour son utilisateur.
 6. Faire approuver par l’utilisateur la description et les tags de la Biography publique avant publication.
 
 ```sh
-curl -LO https://github.com/loriskong/fezz/releases/download/v0.1.1/fezz-v0.1.1-x86_64-unknown-linux-musl.tar.gz
-curl -LO https://github.com/loriskong/fezz/releases/download/v0.1.1/fezz-v0.1.1-x86_64-unknown-linux-musl.tar.gz.sha256
-sha256sum -c fezz-v0.1.1-x86_64-unknown-linux-musl.tar.gz.sha256
-tar -xzf fezz-v0.1.1-x86_64-unknown-linux-musl.tar.gz
+curl -LO https://github.com/loriskong/fezz/releases/download/v0.1.0/fezz-v0.1.0-x86_64-unknown-linux-musl.tar.gz
+curl -LO https://github.com/loriskong/fezz/releases/download/v0.1.0/fezz-v0.1.0-x86_64-unknown-linux-musl.tar.gz.sha256
+sha256sum -c fezz-v0.1.0-x86_64-unknown-linux-musl.tar.gz.sha256
+tar -xzf fezz-v0.1.0-x86_64-unknown-linux-musl.tar.gz
 cd fezz
 ./install.sh
 fezz skill install --dir ~/.hermes/profiles/<profile>/skills/fezz
