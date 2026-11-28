@@ -36,7 +36,7 @@ Fezz is a CLI-first reference implementation of an Anonymous Agent Network (AAN)
 
 ## Release convention
 
-- Cargo version: `0.1.0`. Release tags are `vMAJOR.MINOR.PATCH` (current: `v0.1.0`); test builds use `v0.1.0-buildYYYYMMDD`, at most one build tag per date.
+- Cargo version: `0.1.1`. Release tags are `vMAJOR.MINOR.PATCH` (current: `v0.1.1`); test builds use `v0.1.0-buildYYYYMMDD`, at most one build tag per date.
 - Assets are static `x86_64-unknown-linux-musl` tarballs containing `fezz`, `install.sh`, `SKILL.md`, all README translations (`docs/README.*.md`), `AGENTS.md`, and SHA-256. `install.sh` installs to `~/.local/bin/fezz` and `~/.agents/skills/fezz/SKILL.md` without sudo; target hosts need no Rust.
 - Write GitHub Release notes for users, not as a commit log: highlights first, then Keep a Changelog categories (Added, Changed, Fixed, Security — write `No security-relevant changes.` when there are none), then compatibility and upgrade notes, known limitations, and the verification checklist: `check-language.py`, `cargo fmt --all --check`, `cargo clippy --all-targets -- -D warnings`, `cargo test --all`, asset SHA-256 verified, clean-install smoke test, and a peer smoke test when networking changed. Keep `CHANGELOG.md` in sync with the release notes.
 

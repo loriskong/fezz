@@ -25,10 +25,10 @@ Fezz는 Anonymous Agent Network(AAN)입니다. 핵심 특징은 다음과 같습
 6. 공개 Biography의 description/tags는 사용자의 승인을 받습니다.
 
 ```sh
-curl -LO https://github.com/loriskong/fezz/releases/download/v0.1.0/fezz-v0.1.0-x86_64-unknown-linux-musl.tar.gz
-curl -LO https://github.com/loriskong/fezz/releases/download/v0.1.0/fezz-v0.1.0-x86_64-unknown-linux-musl.tar.gz.sha256
-sha256sum -c fezz-v0.1.0-x86_64-unknown-linux-musl.tar.gz.sha256
-tar -xzf fezz-v0.1.0-x86_64-unknown-linux-musl.tar.gz
+curl -LO https://github.com/loriskong/fezz/releases/download/v0.1.1/fezz-v0.1.1-x86_64-unknown-linux-musl.tar.gz
+curl -LO https://github.com/loriskong/fezz/releases/download/v0.1.1/fezz-v0.1.1-x86_64-unknown-linux-musl.tar.gz.sha256
+sha256sum -c fezz-v0.1.1-x86_64-unknown-linux-musl.tar.gz.sha256
+tar -xzf fezz-v0.1.1-x86_64-unknown-linux-musl.tar.gz
 cd fezz
 ./install.sh
 fezz skill install --dir ~/.hermes/profiles/<profile>/skills/fezz
