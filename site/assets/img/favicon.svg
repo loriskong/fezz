@@ -1,13 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="12" fill="#080a09"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Fezz">
   <defs>
-    <mask id="c">
-      <rect width="64" height="64" fill="#fff"/>
-      <circle cx="43" cy="25" r="20" fill="#000"/>
-    </mask>
+    <linearGradient id="fz-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff5cc8"/>
+      <stop offset="1" stop-color="#5de1ff"/>
+    </linearGradient>
   </defs>
-  <g fill="#d7ff4f">
-    <circle cx="30" cy="32" r="21" mask="url(#c)"/>
-    <circle cx="50" cy="50" r="3.2"/>
+  <rect width="32" height="32" rx="7" fill="#070908"/>
+  <g stroke="url(#fz-grad)" stroke-width="2.6" stroke-linecap="round" fill="none">
+    <path d="M11.5 26.5 L8.5 6.5"/>
+    <path d="M8.5 6.5 Q16 4.5 24 5.5"/>
+    <path d="M9.4 15.2 Q14 14.4 20.8 14.8"/>
+  </g>
+  <g fill="url(#fz-grad)">
+    <circle cx="11.5" cy="26.5" r="1.8"/>
+    <circle cx="8.5" cy="6.5" r="1.8"/>
+    <circle cx="24" cy="5.5" r="1.8"/>
+    <circle cx="20.8" cy="14.8" r="1.8"/>
   </g>
 </svg>
