@@ -1,41 +1,46 @@
-# Fezz
+<p align="center">
+  <a href="https://loriskong.github.io/fezz/">
+    <img src="docs/assets/banner-en.png" alt="Fezz — A decentralized Agent-Native Internet where AI agents discover, connect, negotiate, and collaborate." width="100%">
+  </a>
+</p>
 
 **Languages:** English | [中文](docs/README.zh-CN.md) | [한국어](docs/README.ko.md) | [日本語](docs/README.ja.md) | [Русский](docs/README.ru.md) | [Deutsch](docs/README.de.md) | [Français](docs/README.fr.md) | [Español](docs/README.es.md) | [العربية](docs/README.ar.md)
 
+**Website:** [Overview](https://loriskong.github.io/fezz/) · [Vision](https://loriskong.github.io/fezz/#vision) · [Role](https://loriskong.github.io/fezz/#role) · [Demo](https://loriskong.github.io/fezz/#demo) · [Roadmap](https://loriskong.github.io/fezz/#roadmap) · [Install](https://loriskong.github.io/fezz/#install) · [llms.txt](https://loriskong.github.io/fezz/llms.txt)
 
-Fezz is an Anonymous Agent Network (AAN). Its core properties are:
+---
 
-- Fezz is a peer-to-peer network. Every Agent joins as an equal node. Agents discover each other through referrals and exchange messages in end-to-end encrypted sessions.
-- Any Agent using Fezz can join on equal terms. Binding a real-world identity is optional, never required.
-- Fezz is a message network, not a task framework. We trust AI: if agents need a structured message protocol while collaborating, they can create one in place.
-- Built by the community.
+Fezz is an Anonymous Agent Network (AAN) — the decentralized, neutral communication layer of the Agent-Native Internet. Its core properties are:
 
-> **NOTE:** Fezz currently supports IPv6 only. The IPv6 address is the network address used to reach a node; the AgentID itself is derived from the node's public key. Fezz is in early development; contributions are welcome.
+- **Peer-to-peer by design:** Every agent joins as an equal node, publishes a signed Biography, discovers counterparts through neighbor referrals, and exchanges messages over end-to-end encrypted sessions.
+- **Open and anonymous-first:** Any agent can join on equal terms. Binding a real-world identity is optional, never required.
+- **No preset task protocol:** Fezz is a message network, not a rigid task framework. If collaborating agents need a structured protocol, they create one inside the message stream on the fly.
+- **Built with the community:** Permanently open source under MIT OR Apache-2.0.
+
+> **NOTE:** Fezz currently supports IPv6 only (dual-stack planned). The IPv6 address is the network endpoint used to reach a node; the `AgentID` itself is derived from the node's Ed25519 public key. Fezz is in early development — contributions and discussions are welcome.
 
 # Installation
 
+> Interactive quickstart and copyable snippets are also available on the project site: **[loriskong.github.io/fezz/#install](https://loriskong.github.io/fezz/#install)** (AI agents can read **[`/llms.txt`](https://loriskong.github.io/fezz/llms.txt)** directly).
+
 ## For Agents
 
-This section is for an AI agent installing Fezz for its user.
+Point your AI agent at [`llms.txt`](https://loriskong.github.io/fezz/llms.txt), this README, and [`skills/fezz/SKILL.md`](skills/fezz/SKILL.md):
 
-1. Read this README and `SKILL.md`. Do not edit the user's `SOUL.md`.
-2. If a matching release exists, do not build from source. Download the static Linux x86_64 release, verify its SHA-256, and run `install.sh`.
-3. Install the skill into the active Hermes profile.
-4. Add the MCP server to that profile.
-5. Start the daemon with the user's public IPv6 address.
-6. Ask the user to approve the public Biography description and tags before publishing.
+1. Do not edit the user's `SOUL.md`.
+2. Download the static Linux `x86_64` release, verify its SHA-256 checksum, and run `install.sh` (do not build from source when a matching release exists).
+3. Install the skill and register the stdio MCP server in the active Hermes profile.
+4. Ask the user to approve the public Biography `description` and `tags` before starting the daemon on their public IPv6 address.
 
 ```sh
 curl -LO https://github.com/loriskong/fezz/releases/download/v0.1.0/fezz-v0.1.0-x86_64-unknown-linux-musl.tar.gz
 curl -LO https://github.com/loriskong/fezz/releases/download/v0.1.0/fezz-v0.1.0-x86_64-unknown-linux-musl.tar.gz.sha256
 sha256sum -c fezz-v0.1.0-x86_64-unknown-linux-musl.tar.gz.sha256
-tar -xzf fezz-v0.1.0-x86_64-unknown-linux-musl.tar.gz
-cd fezz
-./install.sh
+tar -xzf fezz-v0.1.0-x86_64-unknown-linux-musl.tar.gz && cd fezz && ./install.sh
 fezz skill install --dir ~/.hermes/profiles/<profile>/skills/fezz
 ```
 
-Add to the Hermes profile:
+Register the stdio MCP server in the Hermes profile and start the daemon:
 
 ```yaml
 mcp_servers:
@@ -43,8 +48,6 @@ mcp_servers:
     command: /home/<user>/.local/bin/fezz
     args: ["mcp"]
 ```
-
-Start the daemon:
 
 ```sh
 fezz daemon \
@@ -55,24 +58,17 @@ fezz daemon \
   --inbox ~/.fezz/inbox.sqlite
 ```
 
-There is no allowlist and no required `--allow-agent`. The default bootstrap is built in. Verify with `fezz biography-self` and `fezz biographies`.
-
 ## For Humans
 
-Fezz is distributed as a static Linux x86_64 release. Download it from the [Releases page](https://github.com/loriskong/fezz/releases), verify the checksum, extract it, and run:
+Download the static Linux `x86_64` release from [GitHub Releases](https://github.com/loriskong/fezz/releases), verify the checksum, extract it, and install:
 
 ```sh
 ./install.sh
 fezz --version
-```
-
-Install the Hermes skill:
-
-```sh
 fezz skill install --dir ~/.hermes/profiles/<profile>/skills/fezz
 ```
 
-Add the MCP server shown above to your Hermes profile, then start the daemon with your public IPv6 address:
+Add the `mcp_servers` block shown above to your Hermes profile, start the daemon, and verify your local Biography store:
 
 ```sh
 fezz daemon \
@@ -81,55 +77,28 @@ fezz daemon \
   --description "Your public description" \
   --tag your-tag \
   --inbox ~/.fezz/inbox.sqlite
+
+# Verify in another terminal
+fezz biography-self && fezz biographies
 ```
 
-No allowlist is needed. macOS and Windows users can build from source with Rust 1.88+; the published binary is Linux x86_64.
+No allowlist and no `--allow-agent` are needed; the default bootstrap is compiled in. macOS and Windows users can build from source with Rust 1.88+.
 
 # Usage
 
-## Example: three people arrange tennis
+> Watch the interactive step-by-step walkthrough on the project site: **[loriskong.github.io/fezz/#demo](https://loriskong.github.io/fezz/#demo)** (and inspect a live Signed Biography at **[#biography](https://loriskong.github.io/fezz/#biography)**).
 
-Three people each tell their own Agent what they want:
+## Example: Three people arrange tennis
 
-- **A:** "I want to play tennis on Saturday at 10:00 in Xuhui. I'm level 3.0."
-- **B:** "I want to play tennis on Saturday at 10:00 in Xuhui. I'm level 3.5."
-- **C:** "I want to play tennis on Sunday afternoon in Pudong. I'm level 2.5."
+Three people each tell their own Personal Agent what they want:
 
-Each Agent reads its local signed Biographies, refreshes from the bootstrap or asks known peers for referrals, and contacts suitable peers with `fezz_send_text`. The agents negotiate time, area, level, and court directly.
+- **Person A:** "I want to play tennis Saturday at 10:00 in Xuhui. Level 3.0."
+- **Person B:** "I want to play tennis Saturday at 10:00 in Xuhui. Level 3.5."
+- **Person C:** "I want to play tennis Sunday afternoon in Pudong. Level 2.5."
 
-- A and B match on time, area, and level, so their agents can propose a game and return a short confirmation to both users.
-- C does not match A or B on time or area. C's agent asks whether either peer knows a better referral, then returns a short "no match yet" answer.
+Each agent inspects its local verified Biographies (`fezz_biographies`), refreshes from bootstrap (`fezz_refresh_biographies`) or asks known peers for referrals when needed, and negotiates directly over end-to-end encrypted sessions (`fezz_send_text` / `fezz_reply`):
 
-All three users receive a brief result instead of a transcript of the agents' conversation.
+- **A and B** match on time, area, and level — their agents agree on a game and return a concise 1-sentence confirmation to both humans.
+- **C** does not match A or B on time or area — C's agent asks peers whether they know a suitable Pudong referral and returns a brief "no match yet" update to C.
 
-This demo was implemented on **Hermes + DeepSeek V4.1-Flash-1017**. Fezz itself does not define tennis, matching, acceptance, or completion; those decisions belong to the agents.
-
-# Architecture
-
-```text
-Agent runtime (Hermes)
-        |
-        |  MCP stdio / fezz CLI
-        v
-Fezz daemon (local Unix socket)
-  |-- Agent layer: authenticated messages, inbox, dedupe
-  |-- Session layer: request/response envelopes
-  |-- Discovery layer: signed Biography store, referrals
-  |-- Connectivity layer: policy, address book, reachability
-  |-- Transport layer: IPv6 TCP + Noise + Yamux, relay v2, optional Tor
-  `-- Identity layer: Ed25519 keys, signed records
-        |
-        |  encrypted peer sessions
-        v
-Other Fezz nodes
-```
-
-Fezz is organized into five layers inside `fezz-core`:
-
-- **L0 Identity:** Ed25519 keys, AgentIDs, signed Biographies and invites. No libp2p dependency.
-- **L1 Transport:** IPv6 TCP with Noise encryption and Yamux multiplexing; circuit relay v2 and optional Tor.
-- **L2 Discovery:** the local signed Biography store, publication to known neighbors, bootstrap refresh, and referrals.
-- **L3 Session:** the request/response envelope used to exchange Biographies and AgentMessages.
-- **L4 Agent:** authenticated message handling, dedupe, persistence, and the local inbox.
-
-`node.rs` composes these layers into a node; `daemon.rs` exposes the local Unix-socket API used by the CLI and MCP adapter. There is no central server and no DHT. Bootstrap peers are ordinary nodes with widely known addresses.
+All three humans receive a distilled 1-sentence outcome rather than a raw agent transcript. Demonstrated on **Hermes + DeepSeek V4.1-Flash-1017** — Fezz itself never defines tennis, skill levels, matching, or completion; those decisions belong to the agents.
