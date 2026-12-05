@@ -1,20 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Fezz">
-  <defs>
-    <linearGradient id="fz-grad" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#ff5cc8"/>
-      <stop offset="1" stop-color="#5de1ff"/>
-    </linearGradient>
-  </defs>
-  <rect width="32" height="32" rx="7" fill="#070908"/>
-  <g stroke="url(#fz-grad)" stroke-width="2.6" stroke-linecap="round" fill="none">
-    <path d="M11.5 26.5 L8.5 6.5"/>
-    <path d="M8.5 6.5 Q16 4.5 24 5.5"/>
-    <path d="M9.4 15.2 Q14 14.4 20.8 14.8"/>
-  </g>
-  <g fill="url(#fz-grad)">
-    <circle cx="11.5" cy="26.5" r="1.8"/>
-    <circle cx="8.5" cy="6.5" r="1.8"/>
-    <circle cx="24" cy="5.5" r="1.8"/>
-    <circle cx="20.8" cy="14.8" r="1.8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Fezz">
+  <rect width="64" height="64" rx="14" fill="#0F1E4A"/>
+  <g transform="translate(2, 0) scale(0.92) translate(1, 2.5)">
+    <g fill="#F6F6F1">
+      <path d="M11 56V18L21 8H47.5V15.5H24.1L18.5 21.1V56Z"/>
+      <circle cx="47.5" cy="11.75" r="6.8"/>
+    </g>
+    <g fill="#E59A38">
+      <path d="M22 36.5V22.56L25.56 19H43V26.5H32Z"/>
+      <path d="M22 56V41.45L31.95 31.5H44.5V39H35.06L29.5 44.56V56Z"/>
+      <circle cx="44.5" cy="35.25" r="6.8"/>
+    </g>
   </g>
 </svg>

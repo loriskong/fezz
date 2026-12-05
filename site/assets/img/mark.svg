@@ -1,23 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Fezz mark">
-  <defs>
-    <linearGradient id="mark-grad" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#ff5cc8"/>
-      <stop offset="1" stop-color="#5de1ff"/>
-    </linearGradient>
-  </defs>
-  <g stroke="url(#mark-grad)" stroke-width="2.1" stroke-linecap="round" fill="none">
-    <path d="M11 27 L7.5 6"/>
-    <path d="M7.5 6 Q16 4 25 5"/>
-    <path d="M8.6 15 Q14 14 21.5 14.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Fezz Corridor Protocol Mark">
+  <g fill="#0F1E4A">
+    <path d="M11 56V18L21 8H47.5V15.5H24.1L18.5 21.1V56Z"/>
+    <circle cx="47.5" cy="11.75" r="6.8"/>
   </g>
-  <g stroke="#5de1ff" stroke-width="1" stroke-linecap="round" fill="none" opacity=".35">
-    <path d="M14 9 L22 9.5"/>
-    <path d="M15 19 L23 19.5"/>
-  </g>
-  <g fill="url(#mark-grad)">
-    <circle cx="11" cy="27" r="1.5"/>
-    <circle cx="7.5" cy="6" r="1.5"/>
-    <circle cx="25" cy="5" r="1.5"/>
-    <circle cx="21.5" cy="14.5" r="1.5"/>
+  <g fill="#D98A2B">
+    <path d="M22 36.5V22.56L25.56 19H43V26.5H32Z"/>
+    <path d="M22 56V41.45L31.95 31.5H44.5V39H35.06L29.5 44.56V56Z"/>
+    <circle cx="44.5" cy="35.25" r="6.8"/>
   </g>
 </svg>

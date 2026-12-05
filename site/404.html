@@ -5,17 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>404 — Fezz</title>
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#070908">
+  <meta name="theme-color" content="#0b1633">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/site.css">
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("fezz-theme");
+        const dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (dark) document.documentElement.classList.add("dark");
+      } catch {}
+    })();
+  </script>
 </head>
 <body>
   <main class="nf">
-    <div>
+    <div class="nf-card">
+      <img src="assets/img/fezz-envoy-96.png" alt="Fezz" width="56" height="56" class="nf-owl">
       <p class="kicker">No route to peer</p>
       <h1>404</h1>
-      <p>There is no server to return this page, and no page here either.</p>
-      <a class="btn btn-primary" href="/">Back to Fezz</a>
+      <p>There is no central server to return this page, and no peer route here either.</p>
+      <a class="btn btn-solid" href="./">Back to Fezz</a>
     </div>
   </main>
 </body>
